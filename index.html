@@ -43,6 +43,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .opt span::before{content:"";width:15px;height:15px;border:2px solid var(--wine);border-radius:4px;flex:none}
 .opt input:checked+span{background:var(--wine);border-color:var(--wine);color:#fff}
 .opt input:checked+span::before{background:var(--goldf);border-color:var(--goldf)}
+.sizewrap{padding:10px 0;border-bottom:2px dotted var(--line)}.sizewrap>.lab{display:block;font-weight:700;color:var(--wine);font-size:15.5px;margin-bottom:6px}
+.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sz{position:relative}.sz input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sz span{display:grid;justify-items:center;gap:2px;padding:8px 4px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:800 17px Tajawal;color:var(--deep)}
+.sz svg{width:36px;height:40px}
+.sz input:checked+span{background:var(--wine);border-color:var(--wine);color:var(--goldf)}
+.sz input:checked+span svg path{fill:var(--goldf)}
+.sz input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 .meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;padding:10px 0;border-bottom:2px dotted var(--line)}
 .meas label{border:1.5px solid var(--wine);border-radius:12px;padding:6px 8px;display:grid;gap:2px;font-weight:700;color:var(--wine);font-size:14px;text-align:center}
 .meas label div{display:flex;align-items:center;gap:4px}
@@ -94,10 +102,8 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
 
   <div class="sec">
     <div class="pill"><i>١</i>بيانات الزبون</div>
-    <div class="row" data-req><label for="name" class="req">الاسم الثلاثي</label><input type="text" id="name" autocomplete="name" placeholder="اكتب اسمك هنا"><span class="err">اكتب اسمك الثلاثي.</span></div>
+    <div class="row" data-req><label for="name" class="req">الاسم</label><input type="text" id="name" autocomplete="name" placeholder="اكتب اسمك هنا"><span class="err">اكتب اسمك.</span></div>
     <div class="row" data-req data-phone><label for="phone" class="req">رقم الهاتف (واتساب)</label><input type="tel" id="phone" inputmode="tel" placeholder="07xx xxx xxxx" dir="ltr" style="text-align:right"><span class="err">رقم عراقي من 11 رقماً يبدأ بـ 07.</span></div>
-    <div class="row" data-req><label for="uni" class="req">الجامعة</label><input type="text" id="uni"><span class="err">اكتب اسم الجامعة.</span></div>
-    <div class="row" data-req><label for="college" class="req">الكلية والقسم</label><input type="text" id="college"><span class="err">اكتب الكلية والقسم.</span></div>
     <div class="row" data-req><label for="prov" class="req">المحافظة</label><select id="prov"><option value="">اختر المحافظة</option></select><span class="err">اختر المحافظة.</span></div>
     <div class="row"><label for="addr">العنوان</label><input type="text" id="addr" autocomplete="street-address" placeholder="للتوصيل"></div>
     <div class="row" data-req><label for="cdate" class="req">تاريخ الحفل</label><input type="date" id="cdate"><span class="err">اختر تاريخ الحفل.</span></div>
@@ -110,15 +116,13 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
     <div class="pill"><i>٢</i>الروب</div>
     <div class="row"><span class="lab">نوع الروب</span><div class="opts" id="robeType"></div></div>
     <div class="row"><span class="lab">لون الروب</span><div><div class="opts" id="robeColor"></div><input type="text" id="robeColorOther" class="hide" placeholder="اكتب اللون"></div></div>
-    <div class="row" data-reqgroup="size"><span class="lab req">المقاس</span><div class="opts" id="size"></div><span class="err">اختر المقاس، أو «ما أعرف» واكتب الطول والوزن.</span></div>
-    <p class="note">ما تعرف مقاسك؟ اكتب الطول والوزن فقط، ونحن نحدده.</p>
+    <p class="note">اكتب طولك ووزنك وعرض أكتافك، أو اختر مقاسك من المقاسات الستندر تحت.</p>
     <div class="meas">
-      <label data-num="120,220">الطول الكلي<div><input type="text" id="mHeight" inputmode="decimal"><em>سم</em></div><span class="err">بين 120 و220</span></label>
+      <label data-num="120,220">الطول<div><input type="text" id="mHeight" inputmode="decimal"><em>سم</em></div><span class="err">بين 120 و220</span></label>
       <label data-num="30,200">الوزن<div><input type="text" id="mWeight" inputmode="decimal"><em>كغم</em></div><span class="err">بين 30 و200</span></label>
-      <label data-num="60,180">طول الروب<div><input type="text" id="mLength" inputmode="decimal"><em>سم</em></div><span class="err">رقم غير معقول</span></label>
-      <label data-num="30,120">عرض الروب<div><input type="text" id="mWidth" inputmode="decimal"><em>سم</em></div><span class="err">رقم غير معقول</span></label>
-      <label data-num="30,100">طول الذراع<div><input type="text" id="mArm" inputmode="decimal"><em>سم</em></div><span class="err">رقم غير معقول</span></label>
+      <label data-num="25,70">عرض الأكتاف<div><input type="text" id="mShoulder" inputmode="decimal"><em>سم</em></div><span class="err">بين 25 و70</span></label>
     </div>
+    <div class="sizewrap" data-reqgroup="size"><span class="lab">المقاسات الستندر</span><div class="sizes" id="size"></div><span class="err">اختر مقاساً، أو اكتب الطول والوزن فوق.</span></div>
     <div class="row"><label for="robeNotes">ملاحظات الروب</label><textarea id="robeNotes" rows="1"></textarea></div>
   </div>
 
@@ -161,17 +165,16 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
 <section id="result" class="hide" aria-live="polite">
   <div class="done">
     <h2>طلبك جاهز برقم <span id="codeTxt" dir="ltr"></span></h2>
-    <p>أرسل لنا <b>صورة الطلب</b> على واتساب:</p>
-    <div class="acts" style="margin:10px 0">
-    <button type="button" class="goldb hide" id="share">شارك صورة الطلب على واتساب</button>
-    <a class="btn ghost hide" id="dl" download="sana-order.png" href="#">حفظ صورة الطلب</a>
-    </div>
-    <p>أو من الصورة نفسها:</p>
+    <p>أرسل لنا <b>صورة الطلب</b> على واتساب بخطوتين:</p>
     <ol class="how">
-      <li>اضغط على الصورة تحت <b>ضغطة طويلة</b>.</li>
-      <li>اختر <b>«مشاركة الصورة»</b>، أو «حفظ الصورة» وبعدها أرفقها من المعرض.</li>
-      <li>اختر <b>واتساب</b> ومحادثة معمل سَنا.</li>
+      <li>احفظ الصورة: بالزر تحت، أو بضغطة طويلة على الصورة واختيار «حفظ الصورة».</li>
+      <li>اضغط <b>«أرسل الطلب لمعمل سَنا»</b>، وأرفق الصورة بنفس المحادثة.</li>
     </ol>
+    <div class="acts" style="margin:10px 0">
+      <a class="btn goldb" id="wa" href="#" target="_blank" rel="noopener">أرسل الطلب لمعمل سَنا على واتساب</a>
+      <button type="button" class="ghost hide" id="share">شارك صورة الطلب</button>
+      <a class="btn ghost hide" id="dl" download="sana-order.png" href="#">حفظ صورة الطلب</a>
+    </div>
     <p id="shareNote" class="sn"></p>
     <p id="logoNote"></p>
   </div>
@@ -181,7 +184,7 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
     <button type="button" class="ghost" id="edit">عدّل الطلب</button>
     <button type="button" class="ghost" id="fresh">طلب جديد</button>
   </div>
-  <p class="note">ما تشتغل الصورة عندك؟ <a id="wa" href="#" target="_blank" rel="noopener">أرسل الطلب كنص على واتساب</a>، أو <a href="#" id="copy">انسخ النص</a>.</p>
+  <p class="note">رقم واتساب المعمل: <span dir="ltr">+964 783 200 7191</span>. تحتاج النص؟ <a href="#" id="copy">انسخ نص الطلب</a>.</p>
   <p class="note" id="copyNote"></p>
 </section>
 
@@ -2592,7 +2595,7 @@ if (typeof module !== "undefined") module.exports = drawOrder;
 <script>
 {
   // Shop WhatsApp number in international form without +, e.g. "9647701234567". Empty = customer picks the chat.
-  const SHOP_WA = "";
+  const SHOP_WA = "9647832007191";
   const $ = id => document.getElementById(id);
   qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
   const PROVS = ["بغداد","البصرة","نينوى","أربيل","النجف","كربلاء","بابل","ذي قار","الأنبار","ديالى","كركوك","صلاح الدين","واسط","ميسان","المثنى","القادسية","دهوك","السليمانية","حلبجة"];
@@ -2604,7 +2607,6 @@ if (typeof module !== "undefined") module.exports = drawOrder;
     pickup: {type:"radio", opts:["من المعمل","توصيل"], checked:["من المعمل"]},
     robeType: {type:"radio", opts:["عادي","خليجي"], checked:["عادي"]},
     robeColor: {type:"radio", opts:["أسود","كحلي","عنابي","أخضر","أبيض","لون آخر"], checked:["أسود"]},
-    size: {type:"radio", opts:["S","M","L","XL","XXL","ما أعرف"]},
     sashType: {type:"radio", opts:["عادي","أمريكي","مكس (ملكي + أمريكي)","ملكي"], checked:["عادي"]},
     sashBg: {type:"radio", opts:["أسود","عنابي","كحلي","أبيض","أخضر","لون آخر"], checked:["عنابي"]},
     sashColor: {type:"radio", opts:[...Object.keys(COLORS),"لون آخر"], checked:["ذهبي"]},
@@ -2616,6 +2618,8 @@ if (typeof module !== "undefined") module.exports = drawOrder;
     $(g).innerHTML = d.opts.map((o, i) => `<label class="opt"><input type="${d.type}" name="${g}" id="${g}-${i}" value="${o}"${(d.checked||[]).includes(o) ? " checked" : ""}><span>${o}</span></label>`).join("");
   }
 
+  const ROBE_ICON = k => `<svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#6e1231" transform="translate(20 22) scale(${k}) translate(-20 -22)" d="M14 4 L20 9 L26 4 L35 10 L31 20 L28 18 L29 42 H11 L12 18 L9 20 L5 10 Z"/></svg>`;
+  $("size").innerHTML = ["S","M","L","XL","XXL"].map((o, i) => `<label class="sz"><input type="radio" name="size" id="size-${i}" value="${o}"><span>${ROBE_ICON(0.72 + i * 0.07)}${o}</span></label>`).join("");
   const pick = g => [...document.querySelectorAll(`input[name="${g}"]:checked`)].map(e => e.value);
   const one = g => pick(g)[0] || "";
   const toLatin = s => s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
@@ -2691,7 +2695,7 @@ if (typeof module !== "undefined") module.exports = drawOrder;
     });
     mark(document.querySelector('[data-reqgroup="items"]'), pick("items").length === 0);
     const robeOn = has("روب");
-    mark(document.querySelector('[data-reqgroup="size"]'), robeOn && (!one("size") || (one("size") === "ما أعرف" && (!val("mHeight") || !val("mWeight")))));
+    mark(document.querySelector('[data-reqgroup="size"]'), robeOn && !one("size") && (!val("mHeight") || !val("mWeight")));
     document.querySelectorAll("[data-num]").forEach(l => {
       const v = val(l.querySelector("input").id);
       const [lo, hi] = l.dataset.num.split(",").map(Number);
@@ -2714,11 +2718,11 @@ if (typeof module !== "undefined") module.exports = drawOrder;
   // ---------- the order's content ----------
   const join = (...a) => a.filter(Boolean).join(" · ");
   function sections() {
-    const s = [{title: "بيانات الزبون", rows: [["الاسم", val("name")], ["الهاتف", val("phone")], ["الجامعة", val("uni")], ["الكلية والقسم", val("college")],
+    const s = [{title: "بيانات الزبون", rows: [["الاسم", val("name")], ["الهاتف", val("phone")],
       ["المحافظة والعنوان", join($("prov").value, val("addr"))], ["تاريخ الحفل", dmy($("cdate").value)],
       ["العدد والاستلام", join((val("qty") || "1") + " طقم", one("pickup"))]]}];
     if (has("روب")) {
-      const m = [["الطول", "mHeight", "سم"], ["الوزن", "mWeight", "كغم"], ["طول الروب", "mLength", "سم"], ["عرض الروب", "mWidth", "سم"], ["الذراع", "mArm", "سم"]]
+      const m = [["الطول", "mHeight", "سم"], ["الوزن", "mWeight", "كغم"], ["عرض الأكتاف", "mShoulder", "سم"]]
         .filter(([, id]) => val(id)).map(([l, id, u]) => `${l} ${val(id)} ${u}`);
       s.push({title: "الروب", rows: [["النوع واللون", join(one("robeType"), colorOf("robeColor", "robeColorOther"))], ["المقاس", one("size")], ["القياسات", join(...m)], ["ملاحظات", val("robeNotes")]]});
     }
@@ -2801,7 +2805,7 @@ if (typeof module !== "undefined") module.exports = drawOrder;
     navigator.share({files: [f], text: `طلب أزياء تخرج · ${code}`}).then(() => { $("shareNote").textContent = ""; }).catch(e => {
       if (e && e.name === "AbortError") return;
       $("share").classList.add("hide");
-      $("shareNote").textContent = "المشاركة المباشرة ما تشتغل بهذه الصفحة. اضغط على الصورة ضغطة طويلة واتبع الخطوات فوق.";
+      $("shareNote").textContent = "المشاركة المباشرة ما تشتغل بهذه الصفحة. احفظ الصورة بضغطة طويلة عليها، وبعدها أرفقها بمحادثة واتساب.";
       $("orderImg").scrollIntoView({block: "center"});
     });
   });
