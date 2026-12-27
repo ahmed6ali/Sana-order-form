@@ -2680,7 +2680,7 @@ if (typeof module !== "undefined") module.exports = drawOrder;
       <path d="M68 40 H106 V300 L87 318 L68 300 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
       <path d="M194 40 H232 V300 L213 318 L194 300 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>`) + `
       ${vt(213, s1, "الجهة الأولى")}${vt(87, s2, "الجهة الثانية")}
-      <text x="150" y="80" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fit(b || "الظهر", 70, 14)}" fill="${b ? ink : ph}">${esc(b || "الظهر")}</text>
+      <text x="150" y="${flat ? 112 : 80}" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fit(b || "الظهر", 70, 14)}" fill="${b ? ink : ph}">${esc(b || "الظهر")}</text>
       <g font-family="Tajawal,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
         <circle cx="250" cy="175" r="12" fill="#d9ad55"/><text x="250" y="180" fill="#4a0b21">١</text>
         <circle cx="50" cy="175" r="12" fill="#d9ad55"/><text x="50" y="180" fill="#4a0b21">٢</text>
