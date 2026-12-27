@@ -49,9 +49,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .meas input{font:500 18px Tajawal;width:100%;border:0;border-bottom:1.5px dotted var(--line);background:transparent;text-align:center;min-height:38px;color:var(--ink)}
 .meas em{font-style:normal;color:var(--mute);font-size:13px;font-weight:500}
 .note{color:var(--mute);font-size:14px;margin:6px 0 0}
-.prev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9em);gap:12px;align-items:center;background:var(--wine);border-radius:14px;padding:10px 12px;margin:10px 0 4px;color:#f3dbe3;font-size:13.5px}
-.prev svg{width:100%;display:block;max-height:230px}
-@media(max-width:480px){.row{grid-template-columns:1fr;gap:0}.prev{grid-template-columns:1fr}}
+.prev{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:12px;align-items:center;background:var(--wine);border-radius:14px;padding:10px 12px;margin:10px 0 4px;color:#f3dbe3;font-size:13.5px}
+.prev svg{width:100%;height:auto;display:block;max-height:230px}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:0}.prev{grid-template-columns:1fr}.prev svg{max-width:220px;margin:auto}}
 .bad{background:#fdecea;border-radius:8px}
 .bad>label,.bad>.lab{color:var(--bad)}
 .err{grid-column:1/-1;color:var(--bad);font-size:13.5px;font-weight:500;display:none}.bad .err{display:block}
@@ -162,13 +162,16 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
   <div class="done">
     <h2>طلبك جاهز برقم <span id="codeTxt" dir="ltr"></span></h2>
     <p>أرسل لنا <b>صورة الطلب</b> على واتساب:</p>
+    <div class="acts" style="margin:10px 0">
+    <button type="button" class="goldb hide" id="share">شارك صورة الطلب على واتساب</button>
+    <a class="btn ghost hide" id="dl" download="sana-order.png" href="#">حفظ صورة الطلب</a>
+    </div>
+    <p>أو من الصورة نفسها:</p>
     <ol class="how">
       <li>اضغط على الصورة تحت <b>ضغطة طويلة</b>.</li>
       <li>اختر <b>«مشاركة الصورة»</b>، أو «حفظ الصورة» وبعدها أرفقها من المعرض.</li>
       <li>اختر <b>واتساب</b> ومحادثة معمل سَنا.</li>
     </ol>
-    <button type="button" class="goldb hide" id="share">شارك صورة الطلب على واتساب</button>
-    <a class="btn ghost hide" id="dl" download="sana-order.png" href="#">حفظ صورة الطلب</a>
     <p id="shareNote" class="sn"></p>
     <p id="logoNote"></p>
   </div>
