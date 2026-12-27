@@ -64,6 +64,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .bad>label,.bad>.lab{color:var(--bad)}
 .err{grid-column:1/-1;color:var(--bad);font-size:13.5px;font-weight:500;display:none}.bad .err{display:block}
 .hide{display:none!important}
+#pickType .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;padding:22px 18px 26px}
+#pickType h2{margin:22px 18px 0;font:800 22px/1.4 "Noto Kufi Arabic",Tajawal,sans-serif;color:var(--wine)}
+#pickType p.lead{margin:6px 18px 0;color:var(--mute)}
+.choice{display:grid;justify-items:center;gap:6px;padding:20px 14px;border:2px solid var(--wine);border-radius:18px;background:#fff;color:var(--deep);cursor:pointer;min-height:0;font:800 21px Tajawal}
+.choice svg{width:74px;height:58px}
+.choice small{font:500 14.5px Tajawal;color:var(--mute)}
+.choice:hover{background:#faf4f6}
+.modebar{margin:14px 18px 0;padding:8px 14px;border-radius:12px;background:#f6ead0;border:1.5px solid var(--goldf);display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--deep)}
+.modebar a{color:var(--wine);font-weight:800}
 .consent{display:flex;gap:12px;align-items:flex-start;font-weight:500;cursor:pointer;padding:16px 4px 6px}
 .consent input{width:24px;height:24px;margin-top:2px;accent-color:var(--wine);flex:none}
 .foot{background:var(--wine);border-top:8px solid var(--goldf);padding:18px 18px 22px;margin-top:18px;text-align:center;color:#fff}
@@ -88,7 +97,23 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
 </style>
 </head>
 <body>
-<form id="order" class="sheet" novalidate>
+<section id="pickType" class="sheet">
+  <div class="head">
+    <div>
+      <h1>استمارة طلب أزياء التخرج</h1>
+      <div class="b">معمل سَنا للطباعة والتطريز</div>
+      <div class="s">اختر نوع طلبك حتى نفتحلك الاستمارة المناسبة.</div>
+    </div>
+    <svg viewBox="-115 -60 230 145" aria-hidden="true"><g stroke="#d9ad55" stroke-width="3"><path d="M0 -55 L105 -18 L0 20 L-105 -18 Z" fill="#1d0a12"/><path d="M-60 2 V52 Q0 80 60 52 V2 Q0 30 -60 2 Z" fill="#1d0a12"/><path d="M0 -18 L82 -5 V45" fill="none"/></g><rect x="74" y="45" width="16" height="34" fill="#d9ad55"/></svg>
+  </div>
+  <h2>طلبك فردي لو مجموعة؟</h2>
+  <div class="choices">
+    <button type="button" class="choice" data-mode="فردي"><svg viewBox="0 0 74 58" aria-hidden="true"><g transform="translate(37 26) scale(.27)"><path d="M0 -55 L105 -18 L0 20 L-105 -18 Z" fill="#6e1231"/><path d="M-60 2 V52 Q0 80 60 52 V2 Q0 30 -60 2 Z" fill="#6e1231"/><path d="M0 -18 L82 -5 V45" stroke="#d9ad55" stroke-width="8" fill="none"/></g></svg>طلب فردي<small>لخريج واحد، تختار كل التفاصيل بنفسك</small></button>
+    <button type="button" class="choice" data-mode="مجموعة"><svg viewBox="0 0 74 58" aria-hidden="true"><g transform="translate(18 34) scale(.17)"><path d="M0 -55 L105 -18 L0 20 L-105 -18 Z" fill="#6e1231"/><path d="M-60 2 V52 Q0 80 60 52 V2 Q0 30 -60 2 Z" fill="#6e1231"/><path d="M0 -18 L82 -5 V45" stroke="#d9ad55" stroke-width="8" fill="none"/></g><g transform="translate(56 34) scale(.17)"><path d="M0 -55 L105 -18 L0 20 L-105 -18 Z" fill="#6e1231"/><path d="M-60 2 V52 Q0 80 60 52 V2 Q0 30 -60 2 Z" fill="#6e1231"/><path d="M0 -18 L82 -5 V45" stroke="#d9ad55" stroke-width="8" fill="none"/></g><g transform="translate(37 22) scale(.2)"><path d="M0 -55 L105 -18 L0 20 L-105 -18 Z" fill="#6e1231"/><path d="M-60 2 V52 Q0 80 60 52 V2 Q0 30 -60 2 Z" fill="#6e1231"/><path d="M0 -18 L82 -5 V45" stroke="#d9ad55" stroke-width="8" fill="none"/></g></svg>طلب مجموعة<small>لدفعة أو قسم، لون الوشاح والتطريز يرسلها ممثل المجموعة</small></button>
+  </div>
+</section>
+
+<form id="order" class="sheet hide" novalidate>
   <div class="head">
     <div>
       <h1>استمارة طلب أزياء التخرج</h1>
@@ -98,6 +123,7 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
     <svg viewBox="-115 -60 230 145" aria-hidden="true"><g stroke="#d9ad55" stroke-width="3"><path d="M0 -55 L105 -18 L0 20 L-105 -18 Z" fill="#1d0a12"/><path d="M-60 2 V52 Q0 80 60 52 V2 Q0 30 -60 2 Z" fill="#1d0a12"/><path d="M0 -18 L82 -5 V45" fill="none"/></g><rect x="74" y="45" width="16" height="34" fill="#d9ad55"/></svg>
   </div>
 
+  <div class="modebar"><span>نوع الطلب: <b id="modeTxt">فردي</b></span><a href="#" id="changeMode">غيّر نوع الطلب</a></div>
   <div class="codecard"><div class="ph">#</div><div><b>رقم الطلب</b><span>يطلع تلقائياً بعد ما تكمل الاستمارة</span></div></div>
 
   <div class="sec">
@@ -129,8 +155,9 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
   <div class="sec" id="sec-sash">
     <div class="pill"><i>٣</i>الوشاح</div>
     <div class="row"><span class="lab">نوع الوشاح</span><div class="opts" id="sashType"></div></div>
-    <div class="row"><span class="lab">لون الوشاح</span><div><div class="opts" id="sashBg"></div><input type="text" id="sashBgOther" class="hide" placeholder="اكتب لون الوشاح"></div></div>
-    <div class="row"><span class="lab">لون التطريز</span><div><div class="opts" id="sashColor"></div><input type="text" id="sashColorOther" class="hide" placeholder="اكتب اللون"></div></div>
+    <div class="row" id="rowSashBg"><span class="lab">لون الوشاح</span><div><div class="opts" id="sashBg"></div><input type="text" id="sashBgOther" class="hide" placeholder="اكتب لون الوشاح"></div></div>
+    <div class="row" id="rowSashColor"><span class="lab">لون التطريز</span><div><div class="opts" id="sashColor"></div><input type="text" id="sashColorOther" class="hide" placeholder="اكتب اللون"></div></div>
+    <p class="note grpOnly hide">لون الوشاح ولون التطريز يرسلها ممثل المجموعة للمعمل.</p>
     <div class="prev"><span>كل رقم بالرسم هو مكان النص اللي يحمل نفس الرقم. تشوف كتابتك عليه وانت تكتب.</span><svg id="sashSvg" viewBox="0 0 300 330" role="img" aria-label="معاينة نصوص الوشاح"></svg></div>
     <div class="row" data-req><label for="side1" class="req"><span class="tag">١</span>الجهة الأولى</label><input type="text" id="side1" maxlength="60" placeholder="مثال: المهندسة سارة علي"><span class="err">اكتب نص الجهة الأولى.</span></div>
     <div class="row"><label for="side2"><span class="tag">٢</span>الجهة الثانية</label><input type="text" id="side2" maxlength="60" placeholder="مثال: دفعة 2026"></div>
@@ -143,7 +170,8 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
   <div class="sec" id="sec-cap">
     <div class="pill"><i>٤</i>القبعة</div>
     <div class="row"><span class="lab">نوع القبعة</span><div class="opts" id="capType"></div></div>
-    <div class="row"><span class="lab">لون التطريز</span><div><div class="opts" id="capColor"></div><input type="text" id="capColorOther" class="hide" placeholder="اكتب اللون"></div></div>
+    <div class="row" id="rowCapColor"><span class="lab">لون التطريز</span><div><div class="opts" id="capColor"></div><input type="text" id="capColorOther" class="hide" placeholder="اكتب اللون"></div></div>
+    <p class="note grpOnly hide">لون التطريز يرسله ممثل المجموعة للمعمل.</p>
     <div class="prev"><span>النص رقم ١ فوق لوح القبعة، ورقم ٢ على الحزام.</span><svg id="capSvg" viewBox="0 0 300 230" role="img" aria-label="معاينة نصوص القبعة"></svg></div>
     <div class="row"><label for="capTop"><span class="tag">١</span>أعلى القبعة</label><input type="text" id="capTop" maxlength="40" placeholder="مثال: الحمد لله"></div>
     <div class="row"><label for="capBottom"><span class="tag">٢</span>أسفل القبعة</label><input type="text" id="capBottom" maxlength="40" placeholder="الحزام"></div>
@@ -188,8 +216,7 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
   <p class="note" id="copyNote"></p>
 </section>
 
-<script>/* qrcode-generator 1.4.4, MIT, Kazuhiko Arase */
-//---------------------------------------------------------------------
+<script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
 //
@@ -2607,7 +2634,7 @@ if (typeof module !== "undefined") module.exports = drawOrder;
     pickup: {type:"radio", opts:["من المعمل","توصيل"], checked:["من المعمل"]},
     robeType: {type:"radio", opts:["عادي","خليجي"], checked:["عادي"]},
     robeColor: {type:"radio", opts:["أسود","كحلي","عنابي","أخضر","أبيض","لون آخر"], checked:["أسود"]},
-    sashType: {type:"radio", opts:["عادي","أمريكي","مكس (ملكي + أمريكي)","ملكي"], checked:["عادي"]},
+    sashType: {type:"radio", opts:["عادي","أمريكي صفح","مكس (ملكي + أمريكي)","ملكي"], checked:["عادي"]},
     sashBg: {type:"radio", opts:["أسود","عنابي","كحلي","أبيض","أخضر","لون آخر"], checked:["عنابي"]},
     sashColor: {type:"radio", opts:[...Object.keys(COLORS),"لون آخر"], checked:["ذهبي"]},
     logo: {type:"radio", opts:["لا","نعم"], checked:["لا"]},
@@ -2644,10 +2671,14 @@ if (typeof module !== "undefined") module.exports = drawOrder;
       const s = t || ph, fs = fit(s, 210, 21);
       return `<text transform="translate(${x} 175) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fs}" fill="${t ? ink : ph}">${esc(s)}</text>`;
     };
-    $("sashSvg").innerHTML = `
+    const flat = type === "أمريكي صفح";
+    $("sashSvg").innerHTML = (flat ? `
+      <path d="M95 40 L150 96 L205 40 L232 40 L150 124 L68 40 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
+      <path d="M68 40 H106 V316 H68 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
+      <path d="M194 40 H232 V316 H194 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>` : `
       <path d="M95 40 Q150 95 205 40 L232 40 Q150 130 68 40 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
       <path d="M68 40 H106 V300 L87 318 L68 300 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
-      <path d="M194 40 H232 V300 L213 318 L194 300 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
+      <path d="M194 40 H232 V300 L213 318 L194 300 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>`) + `
       ${vt(213, s1, "الجهة الأولى")}${vt(87, s2, "الجهة الثانية")}
       <text x="150" y="80" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fit(b || "الظهر", 70, 14)}" fill="${b ? ink : ph}">${esc(b || "الظهر")}</text>
       <g font-family="Tajawal,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
@@ -2671,7 +2702,21 @@ if (typeof module !== "undefined") module.exports = drawOrder;
         <circle cx="60" cy="150" r="12" fill="#d9ad55"/><text x="60" y="155" fill="#4a0b21">٢</text>
       </g>`;
   }
+  let mode = "";
+  try { mode = localStorage.getItem("sana-order-mode") || ""; } catch (e) {}
+  const grp = () => mode === "مجموعة";
+  function setMode(m) {
+    mode = m; try { m ? localStorage.setItem("sana-order-mode", m) : localStorage.removeItem("sana-order-mode"); } catch (e) {}
+    $("pickType").classList.toggle("hide", !!m);
+    $("order").classList.toggle("hide", !m);
+    $("modeTxt").textContent = m === "مجموعة" ? "مجموعة" : "فردي";
+    sync(); window.scrollTo({top: 0});
+  }
+  document.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  $("changeMode").addEventListener("click", e => { e.preventDefault(); setMode(""); });
   function sync() {
+    for (const id of ["rowSashBg","rowSashColor","rowCapColor"]) $(id).classList.toggle("hide", grp());
+    document.querySelectorAll(".grpOnly").forEach(e => e.classList.toggle("hide", !grp()));
     $("sec-robe").classList.toggle("hide", !has("روب"));
     $("sec-sash").classList.toggle("hide", !has("وشاح"));
     $("sec-cap").classList.toggle("hide", !has("قبعة"));
@@ -2718,7 +2763,7 @@ if (typeof module !== "undefined") module.exports = drawOrder;
   // ---------- the order's content ----------
   const join = (...a) => a.filter(Boolean).join(" · ");
   function sections() {
-    const s = [{title: "بيانات الزبون", rows: [["الاسم", val("name")], ["الهاتف", val("phone")],
+    const s = [{title: "بيانات الزبون", rows: [["نوع الطلب", grp() ? "مجموعة" : "فردي"], ["الاسم", val("name")], ["الهاتف", val("phone")],
       ["المحافظة والعنوان", join($("prov").value, val("addr"))], ["تاريخ الحفل", dmy($("cdate").value)],
       ["العدد والاستلام", join((val("qty") || "1") + " طقم", one("pickup"))]]}];
     if (has("روب")) {
@@ -2726,9 +2771,9 @@ if (typeof module !== "undefined") module.exports = drawOrder;
         .filter(([, id]) => val(id)).map(([l, id, u]) => `${l} ${val(id)} ${u}`);
       s.push({title: "الروب", rows: [["النوع واللون", join(one("robeType"), colorOf("robeColor", "robeColorOther"))], ["المقاس", one("size")], ["القياسات", join(...m)], ["ملاحظات", val("robeNotes")]]});
     }
-    if (has("وشاح")) s.push({title: "الوشاح", rows: [["النوع", one("sashType")], ["لون الوشاح", colorOf("sashBg", "sashBgOther")], ["لون التطريز", colorOf("sashColor", "sashColorOther")],
+    if (has("وشاح")) s.push({title: "الوشاح", rows: [["النوع", one("sashType")], ["لون الوشاح", grp() ? "يرسله ممثل المجموعة" : colorOf("sashBg", "sashBgOther")], ["لون التطريز", grp() ? "يرسله ممثل المجموعة" : colorOf("sashColor", "sashColorOther")],
       ["١ الجهة الأولى", val("side1")], ["٢ الجهة الثانية", val("side2")], ["٣ جهة الظهر", val("back")], ["شعار الجامعة", one("logo")], ["ملاحظات", val("sashNotes")]]});
-    if (has("قبعة")) s.push({title: "القبعة", rows: [["النوع واللون", join(one("capType"), "تطريز " + colorOf("capColor", "capColorOther"))],
+    if (has("قبعة")) s.push({title: "القبعة", rows: [["النوع واللون", join(one("capType"), grp() ? "لون التطريز يرسله ممثل المجموعة" : "تطريز " + colorOf("capColor", "capColorOther"))],
       ["١ أعلى القبعة", val("capTop")], ["٢ أسفل القبعة", val("capBottom")], ["ملاحظات", val("capNotes")]]});
     s.forEach(x => x.rows = x.rows.filter(r => r[1]));
     return s;
@@ -2817,10 +2862,10 @@ if (typeof module !== "undefined") module.exports = drawOrder;
   $("edit").addEventListener("click", () => { $("result").classList.add("hide"); $("order").classList.remove("hide"); window.scrollTo({top: 0}); });
   $("fresh").addEventListener("click", () => {
     keep(""); $("order").reset();
-    $("result").classList.add("hide"); $("order").classList.remove("hide");
-    sync(); window.scrollTo({top: 0});
+    $("result").classList.add("hide");
+    setMode("");
   });
-  sync();
+  setMode(mode);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
