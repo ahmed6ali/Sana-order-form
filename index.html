@@ -2634,7 +2634,7 @@ if (typeof module !== "undefined") module.exports = drawOrder;
     const type = one("sashType");
     const BG = {"أسود":"#151515","عنابي":"#6e1231","كحلي":"#14213d","أبيض":"#f2f2f2","أخضر":"#1f4d3a"};
     const band = BG[one("sashBg")] || "#4a0b21";
-    const ph = one("sashBg") === "أبيض" ? "#00000055" : ph;
+    const ph = one("sashBg") === "أبيض" ? "#00000055" : "#ffffff66";
     const edge = type.includes("مكس") || type === "ملكي" ? "#d9ad55" : "#ffffff55";
     const vt = (x, t, ph) => {
       const s = t || ph, fs = fit(s, 210, 21);
