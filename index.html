@@ -133,7 +133,6 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
     <div class="row" data-req><label for="prov" class="req">المحافظة</label><select id="prov"><option value="">اختر المحافظة</option></select><span class="err">اختر المحافظة.</span></div>
     <div class="row"><label for="addr">العنوان</label><input type="text" id="addr" autocomplete="street-address" placeholder="للتوصيل"></div>
     <div class="row" data-req><label for="cdate" class="req">تاريخ الحفل</label><input type="date" id="cdate"><span class="err">اختر تاريخ الحفل.</span></div>
-    <div class="row"><label for="qty">عدد الأطقم</label><input type="text" id="qty" value="1" inputmode="numeric"></div>
     <div class="row" data-reqgroup="items"><span class="lab req">القطع المطلوبة</span><div class="opts" id="items"></div><span class="err">اختر قطعة وحدة على الأقل.</span></div>
     <div class="row"><span class="lab">الاستلام</span><div class="opts" id="pickup"></div></div>
   </div>
@@ -141,7 +140,7 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
   <div class="sec" id="sec-robe">
     <div class="pill"><i>٢</i>الروب</div>
     <div class="row"><span class="lab">نوع الروب</span><div class="opts" id="robeType"></div></div>
-    <div class="row"><span class="lab">لون الروب</span><div><div class="opts" id="robeColor"></div><input type="text" id="robeColorOther" class="hide" placeholder="اكتب اللون"></div></div>
+    <div class="row"><span class="lab">لون الروب</span><div><div class="opts" id="robeColor"></div><input type="text" id="robeColorOther" class="hide" placeholder="اكتب لون الروب اللي تريده"></div></div>
     <p class="note">اكتب طولك ووزنك وعرض أكتافك، أو اختر مقاسك من المقاسات الستندر تحت.</p>
     <div class="meas">
       <label data-num="120,220">الطول<div><input type="text" id="mHeight" inputmode="decimal"><em>سم</em></div><span class="err">بين 120 و220</span></label>
@@ -149,19 +148,19 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
       <label data-num="25,70">عرض الأكتاف<div><input type="text" id="mShoulder" inputmode="decimal"><em>سم</em></div><span class="err">بين 25 و70</span></label>
     </div>
     <div class="sizewrap" data-reqgroup="size"><span class="lab">المقاسات الستندر</span><div class="sizes" id="size"></div><span class="err">اختر مقاساً، أو اكتب الطول والوزن فوق.</span></div>
-    <div class="row"><label for="robeNotes">ملاحظات الروب</label><textarea id="robeNotes" rows="1"></textarea></div>
+    <div class="row"><label for="robeNotes">ملاحظات الروب</label><textarea id="robeNotes" rows="2" placeholder="طلبك الخاص، مثلاً: أشرطة بالردن، كسرات بالكتف، كسرات بالصدر"></textarea></div>
   </div>
 
   <div class="sec" id="sec-sash">
     <div class="pill"><i>٣</i>الوشاح</div>
     <div class="row"><span class="lab">نوع الوشاح</span><div class="opts" id="sashType"></div></div>
     <div class="row" id="rowSashBg"><span class="lab">لون الوشاح</span><div><div class="opts" id="sashBg"></div><input type="text" id="sashBgOther" class="hide" placeholder="اكتب لون الوشاح"></div></div>
-    <div class="row" id="rowSashColor"><span class="lab">لون التطريز</span><div><div class="opts" id="sashColor"></div><input type="text" id="sashColorOther" class="hide" placeholder="اكتب اللون"></div></div>
+    <div class="row" id="rowSashColor"><label for="sashInk">لون التطريز</label><input type="text" id="sashInk" placeholder="اكتب لون التطريز، مثلاً: ذهبي"></div>
     <p class="note grpOnly hide">لون الوشاح ولون التطريز يرسلها ممثل المجموعة للمعمل.</p>
-    <div class="prev"><span>كل رقم بالرسم هو مكان النص اللي يحمل نفس الرقم. تشوف كتابتك عليه وانت تكتب.</span><svg id="sashSvg" viewBox="0 0 300 330" role="img" aria-label="معاينة نصوص الوشاح"></svg></div>
-    <div class="row" data-req><label for="side1" class="req"><span class="tag">١</span>الجهة الأولى</label><input type="text" id="side1" maxlength="60" placeholder="مثال: المهندسة سارة علي"><span class="err">اكتب نص الجهة الأولى.</span></div>
-    <div class="row"><label for="side2"><span class="tag">٢</span>الجهة الثانية</label><input type="text" id="side2" maxlength="60" placeholder="مثال: دفعة 2026"></div>
-    <div class="row"><label for="back"><span class="tag">٣</span>جهة الظهر</label><input type="text" id="back" maxlength="30" placeholder="اختياري، نص قصير"></div>
+    <div class="prev"><span id="sashCap">كل رقم بالرسم هو مكان النص اللي يحمل نفس الرقم. تشوف كتابتك عليه وانت تكتب.</span><svg id="sashSvg" viewBox="0 0 300 330" role="img" aria-label="معاينة نصوص الوشاح"></svg></div>
+    <div class="row" data-req><label for="side1" class="req"><span class="tag">١</span><span id="side1Lab">الجهة الأولى</span></label><input type="text" id="side1" maxlength="60" placeholder="مثال: المهندسة سارة علي"><span class="err">اكتب نص الجهة الأولى.</span></div>
+    <div class="row" id="rowSide2"><label for="side2"><span class="tag">٢</span>الجهة الثانية</label><input type="text" id="side2" maxlength="60" placeholder="مثال: دفعة 2026"></div>
+    <div class="row" id="rowBack"><label for="back"><span class="tag">٣</span>جهة الظهر</label><input type="text" id="back" maxlength="30" placeholder="اختياري، نص قصير"></div>
     <div class="row"><span class="lab">شعار الجامعة</span><div class="opts" id="logo"></div></div>
     <p class="note hide" id="logoNote1">أرسل صورة الشعار بنفس محادثة واتساب ويا صورة الطلب.</p>
     <div class="row"><label for="sashNotes">ملاحظات الوشاح</label><textarea id="sashNotes" rows="1"></textarea></div>
@@ -170,12 +169,12 @@ button,a.btn{font:800 17px Tajawal,sans-serif;min-height:52px;padding:10px 26px;
   <div class="sec" id="sec-cap">
     <div class="pill"><i>٤</i>القبعة</div>
     <div class="row"><span class="lab">نوع القبعة</span><div class="opts" id="capType"></div></div>
-    <div class="row" id="rowCapColor"><span class="lab">لون التطريز</span><div><div class="opts" id="capColor"></div><input type="text" id="capColorOther" class="hide" placeholder="اكتب اللون"></div></div>
+    <div class="row" id="rowCapColor"><label for="capInk">لون التطريز</label><input type="text" id="capInk" placeholder="اكتب لون التطريز، مثلاً: ذهبي"></div>
     <p class="note grpOnly hide">لون التطريز يرسله ممثل المجموعة للمعمل.</p>
-    <div class="prev"><span>النص رقم ١ فوق لوح القبعة، ورقم ٢ على الحزام.</span><svg id="capSvg" viewBox="0 0 300 230" role="img" aria-label="معاينة نصوص القبعة"></svg></div>
+    <div class="prev"><span id="capCap">النص رقم ١ فوق لوح القبعة، ورقم ٢ على الحزام.</span><svg id="capSvg" viewBox="0 0 300 230" role="img" aria-label="معاينة نصوص القبعة"></svg></div>
     <div class="row"><label for="capTop"><span class="tag">١</span>أعلى القبعة</label><input type="text" id="capTop" maxlength="40" placeholder="مثال: الحمد لله"></div>
-    <div class="row"><label for="capBottom"><span class="tag">٢</span>أسفل القبعة</label><input type="text" id="capBottom" maxlength="40" placeholder="الحزام"></div>
-    <div class="row"><label for="capNotes">ملاحظات القبعة</label><textarea id="capNotes" rows="1"></textarea></div>
+    <div class="row" id="rowCapBottom"><label for="capBottom"><span class="tag">٢</span>أسفل القبعة</label><input type="text" id="capBottom" maxlength="40" placeholder="الحزام"></div>
+    <div class="row"><label for="capNotes">ملاحظات القبعة</label><textarea id="capNotes" rows="2" placeholder="طلبك الخاص بالقبعة"></textarea></div>
   </div>
 
   <div class="sec">
@@ -2633,16 +2632,14 @@ if (typeof module !== "undefined") module.exports = drawOrder;
     items: {type:"checkbox", opts:["روب","وشاح","قبعة"], checked:["روب","وشاح","قبعة"]},
     pickup: {type:"radio", opts:["من المعمل","توصيل"], checked:["من المعمل"]},
     robeType: {type:"radio", opts:["عادي","خليجي"], checked:["عادي"]},
-    robeColor: {type:"radio", opts:["أسود","كحلي","عنابي","أخضر","أبيض","لون آخر"], checked:["أسود"]},
+    robeColor: {type:"radio", opts:["أسود","لون آخر"], checked:["أسود"], labels:{"لون آخر":"+ إضافة لون آخر"}},
     sashType: {type:"radio", opts:["عادي","أمريكي صفح","مكس (ملكي + أمريكي)","ملكي"], checked:["عادي"]},
-    sashBg: {type:"radio", opts:["أسود","عنابي","كحلي","أبيض","أخضر","لون آخر"], checked:["عنابي"]},
-    sashColor: {type:"radio", opts:[...Object.keys(COLORS),"لون آخر"], checked:["ذهبي"]},
+    sashBg: {type:"radio", opts:["أبيض","أسود","أوف وايت","ماروني","رصاصي","زيتوني","لون آخر"], checked:[]},
     logo: {type:"radio", opts:["لا","نعم"], checked:["لا"]},
     capType: {type:"radio", opts:["عادي","ملكي","توكسيدو"], checked:["عادي"]},
-    capColor: {type:"radio", opts:[...Object.keys(COLORS),"لون آخر"], checked:["ذهبي"]},
   };
   for (const [g, d] of Object.entries(groups)) {
-    $(g).innerHTML = d.opts.map((o, i) => `<label class="opt"><input type="${d.type}" name="${g}" id="${g}-${i}" value="${o}"${(d.checked||[]).includes(o) ? " checked" : ""}><span>${o}</span></label>`).join("");
+    $(g).innerHTML = d.opts.map((o, i) => `<label class="opt"><input type="${d.type}" name="${g}" id="${g}-${i}" value="${o}"${(d.checked||[]).includes(o) ? " checked" : ""}><span>${(d.labels || {})[o] || o}</span></label>`).join("");
   }
 
   const ROBE_ICON = k => `<svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#6e1231" transform="translate(20 22) scale(${k}) translate(-20 -22)" d="M14 4 L20 9 L26 4 L35 10 L31 20 L28 18 L29 42 H11 L12 18 L9 20 L5 10 Z"/></svg>`;
@@ -2658,37 +2655,47 @@ if (typeof module !== "undefined") module.exports = drawOrder;
 
   // ---------- live previews ----------
   const fit = (s, max, base) => Math.max(9, Math.min(base, max / Math.max(1, s.length) * 1.75));
-  const inkOf = g => COLORS[one(g)] || "#e9c46a";
+  const INKS = [["ذهب","#d9ad55"],["فض","#c9ccd3"],["ابيض","#ffffff"],["أبيض","#ffffff"],["اسود","#111111"],["أسود","#111111"],["احمر","#c0392b"],["أحمر","#c0392b"],["ازرق","#2e6fd1"],["أزرق","#2e6fd1"],["اخضر","#2f8f4e"],["أخضر","#2f8f4e"],["نحاس","#b87333"],["برونز","#b08d57"]];
+  const inkOf = id => { const t = val(id); const m = INKS.find(([k]) => t.includes(k)); return m ? m[1] : "#e9c46a"; };
+  const sashHas = () => { const t = one("sashType"); return {side2: t !== "أمريكي صفح", back: t !== "عادي" && t !== "أمريكي صفح"}; };
+  const capHasBottom = () => one("capType") === "ملكي";
   function drawSash() {
-    const ink = inkOf("sashColor");
+    const ink = inkOf("sashInk");
     const s1 = val("side1"), s2 = val("side2"), b = val("back");
     const type = one("sashType");
-    const BG = {"أسود":"#151515","عنابي":"#6e1231","كحلي":"#14213d","أبيض":"#f2f2f2","أخضر":"#1f4d3a"};
+    const BG = {"أبيض":"#f4f4f4","أسود":"#151515","أوف وايت":"#efe6d2","ماروني":"#5e1224","رصاصي":"#8a8d91","زيتوني":"#5b6236"};
     const band = BG[one("sashBg")] || "#4a0b21";
-    const ph = one("sashBg") === "أبيض" ? "#00000055" : "#ffffff66";
+    const ph = ["أبيض","أوف وايت"].includes(one("sashBg")) ? "#00000066" : "#ffffff77";
     const edge = type.includes("مكس") || type === "ملكي" ? "#d9ad55" : "#ffffff55";
     const vt = (x, t, ph) => {
       const s = t || ph, fs = fit(s, 210, 21);
       return `<text transform="translate(${x} 175) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fs}" fill="${t ? ink : ph}">${esc(s)}</text>`;
     };
-    const flat = type === "أمريكي صفح";
-    $("sashSvg").innerHTML = (flat ? `
-      <path d="M95 40 L150 96 L205 40 L232 40 L150 124 L68 40 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
-      <path d="M68 40 H106 V316 H68 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
-      <path d="M194 40 H232 V316 H194 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>` : `
+    const flat = type === "أمريكي صفح", hs = sashHas();
+    if (flat) {
+      $("sashSvg").innerHTML = `
+      <path d="M128 22 L178 22 L170 40 L136 40 Z" fill="${band}" stroke="${edge}" stroke-width="2" opacity=".75"/>
+      <path d="M130 40 H176 V316 H130 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
+      ${vt(153, s1, "نص الوشاح")}
+      <g font-family="Tajawal,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
+        <circle cx="205" cy="175" r="12" fill="#d9ad55"/><text x="205" y="180" fill="#4a0b21">١</text>
+      </g>`;
+      return;
+    }
+    $("sashSvg").innerHTML = (`
       <path d="M95 40 Q150 95 205 40 L232 40 Q150 130 68 40 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
       <path d="M68 40 H106 V300 L87 318 L68 300 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>
       <path d="M194 40 H232 V300 L213 318 L194 300 Z" fill="${band}" stroke="${edge}" stroke-width="2"/>`) + `
       ${vt(213, s1, "الجهة الأولى")}${vt(87, s2, "الجهة الثانية")}
-      <text x="150" y="${flat ? 112 : 80}" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fit(b || "الظهر", 70, 14)}" fill="${b ? ink : ph}">${esc(b || "الظهر")}</text>
+      ${hs.back ? `<text x="150" y="80" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fit(b || "الظهر", 70, 14)}" fill="${b ? ink : ph}">${esc(b || "الظهر")}</text>` : ""}
       <g font-family="Tajawal,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
         <circle cx="250" cy="175" r="12" fill="#d9ad55"/><text x="250" y="180" fill="#4a0b21">١</text>
         <circle cx="50" cy="175" r="12" fill="#d9ad55"/><text x="50" y="180" fill="#4a0b21">٢</text>
-        <circle cx="150" cy="22" r="12" fill="#d9ad55"/><text x="150" y="27" fill="#4a0b21">٣</text>
+        ${hs.back ? `<circle cx="150" cy="22" r="12" fill="#d9ad55"/><text x="150" y="27" fill="#4a0b21">٣</text>` : ""}
       </g>`;
   }
   function drawCap() {
-    const ink = inkOf("capColor");
+    const ink = inkOf("capInk");
     const t = val("capTop"), b = val("capBottom");
     const type = one("capType");
     $("capSvg").innerHTML = `
@@ -2696,10 +2703,10 @@ if (typeof module !== "undefined") module.exports = drawOrder;
       <path d="M85 98 V170 Q150 200 215 170 V98 Q150 128 85 98 Z" fill="${type === "ملكي" ? "#8c1d42" : "#2a0c19"}" stroke="#d9ad55" stroke-width="2"/>
       <path d="M150 66 L250 80 V150" stroke="#d9ad55" stroke-width="3" fill="none"/><rect x="243" y="148" width="14" height="30" rx="3" fill="#d9ad55"/>
       <text transform="translate(150 66) scale(1 .45)" text-anchor="middle" dominant-baseline="central" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fit(t || "أعلى القبعة", 170, 30)}" fill="${t ? ink : "#ffffff66"}">${esc(t || "أعلى القبعة")}</text>
-      <text x="150" y="158" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fit(b || "الحزام", 115, 18)}" fill="${b ? ink : "#ffffff66"}">${esc(b || "الحزام")}</text>
+      ${capHasBottom() ? `<text x="150" y="158" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="${fit(b || "الحزام", 115, 18)}" fill="${b ? ink : "#ffffff66"}">${esc(b || "الحزام")}</text>` : ""}
       <g font-family="Tajawal,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
         <circle cx="60" cy="40" r="12" fill="#d9ad55"/><text x="60" y="45" fill="#4a0b21">١</text>
-        <circle cx="60" cy="150" r="12" fill="#d9ad55"/><text x="60" y="155" fill="#4a0b21">٢</text>
+        ${capHasBottom() ? `<circle cx="60" cy="150" r="12" fill="#d9ad55"/><text x="60" y="155" fill="#4a0b21">٢</text>` : ""}
       </g>`;
   }
   let mode = "";
@@ -2717,10 +2724,18 @@ if (typeof module !== "undefined") module.exports = drawOrder;
   function sync() {
     for (const id of ["rowSashBg","rowSashColor","rowCapColor"]) $(id).classList.toggle("hide", grp());
     document.querySelectorAll(".grpOnly").forEach(e => e.classList.toggle("hide", !grp()));
+    const hs = sashHas(), flatSash = one("sashType") === "أمريكي صفح";
+    $("rowSide2").classList.toggle("hide", !hs.side2);
+    $("rowBack").classList.toggle("hide", !hs.back);
+    $("side1Lab").textContent = flatSash ? "نص الوشاح" : "الجهة الأولى";
+    $("sashCap").textContent = flatSash ? "الوشاح الأمريكي الصفح شريط واحد، يُكتب عليه نص واحد بجهة وحدة." : (hs.back ? "كل رقم بالرسم هو مكان النص اللي يحمل نفس الرقم. تشوف كتابتك عليه وانت تكتب." : "الوشاح العادي يُكتب على جهتيه بس، بدون كتابة بالظهر.");
+    $("rowCapBottom").classList.toggle("hide", !capHasBottom());
+    $("capCap").textContent = capHasBottom() ? "النص رقم ١ فوق لوح القبعة، ورقم ٢ على الحزام." : "هذي القبعة يُكتب عليها من فوق بس.";
+    $("capNotes").placeholder = one("capType") === "توكسيدو" ? "اكتب لون الشريط اللي بأسفل قبعة التوكسيدو" : "طلبك الخاص بالقبعة";
     $("sec-robe").classList.toggle("hide", !has("روب"));
     $("sec-sash").classList.toggle("hide", !has("وشاح"));
     $("sec-cap").classList.toggle("hide", !has("قبعة"));
-    for (const g of ["robeColor","sashBg","sashColor","capColor"]) $(g + "Other").classList.toggle("hide", one(g) !== "لون آخر");
+    for (const g of ["robeColor","sashBg"]) $(g + "Other").classList.toggle("hide", one(g) !== "لون آخر");
     $("logoNote1").classList.toggle("hide", one("logo") !== "نعم");
     drawSash(); drawCap();
   }
@@ -2765,16 +2780,16 @@ if (typeof module !== "undefined") module.exports = drawOrder;
   function sections() {
     const s = [{title: "بيانات الزبون", rows: [["نوع الطلب", grp() ? "مجموعة" : "فردي"], ["الاسم", val("name")], ["الهاتف", val("phone")],
       ["المحافظة والعنوان", join($("prov").value, val("addr"))], ["تاريخ الحفل", dmy($("cdate").value)],
-      ["العدد والاستلام", join((val("qty") || "1") + " طقم", one("pickup"))]]}];
+      ["الاستلام", one("pickup")]]}];
     if (has("روب")) {
       const m = [["الطول", "mHeight", "سم"], ["الوزن", "mWeight", "كغم"], ["عرض الأكتاف", "mShoulder", "سم"]]
         .filter(([, id]) => val(id)).map(([l, id, u]) => `${l} ${val(id)} ${u}`);
       s.push({title: "الروب", rows: [["النوع واللون", join(one("robeType"), colorOf("robeColor", "robeColorOther"))], ["المقاس", one("size")], ["القياسات", join(...m)], ["ملاحظات", val("robeNotes")]]});
     }
-    if (has("وشاح")) s.push({title: "الوشاح", rows: [["النوع", one("sashType")], ["لون الوشاح", grp() ? "يرسله ممثل المجموعة" : colorOf("sashBg", "sashBgOther")], ["لون التطريز", grp() ? "يرسله ممثل المجموعة" : colorOf("sashColor", "sashColorOther")],
-      ["١ الجهة الأولى", val("side1")], ["٢ الجهة الثانية", val("side2")], ["٣ جهة الظهر", val("back")], ["شعار الجامعة", one("logo")], ["ملاحظات", val("sashNotes")]]});
-    if (has("قبعة")) s.push({title: "القبعة", rows: [["النوع واللون", join(one("capType"), grp() ? "لون التطريز يرسله ممثل المجموعة" : "تطريز " + colorOf("capColor", "capColorOther"))],
-      ["١ أعلى القبعة", val("capTop")], ["٢ أسفل القبعة", val("capBottom")], ["ملاحظات", val("capNotes")]]});
+    if (has("وشاح")) s.push({title: "الوشاح", rows: [["النوع", one("sashType")], ["لون الوشاح", grp() ? "يرسله ممثل المجموعة" : colorOf("sashBg", "sashBgOther")], ["لون التطريز", grp() ? "يرسله ممثل المجموعة" : val("sashInk")],
+      [one("sashType") === "أمريكي صفح" ? "١ نص الوشاح" : "١ الجهة الأولى", val("side1")], ["٢ الجهة الثانية", sashHas().side2 ? val("side2") : ""], ["٣ جهة الظهر", sashHas().back ? val("back") : ""], ["شعار الجامعة", one("logo")], ["ملاحظات", val("sashNotes")]]});
+    if (has("قبعة")) s.push({title: "القبعة", rows: [["النوع واللون", join(one("capType"), grp() ? "لون التطريز يرسله ممثل المجموعة" : (val("capInk") ? "تطريز " + val("capInk") : ""))],
+      ["١ أعلى القبعة", val("capTop")], ["٢ أسفل القبعة", capHasBottom() ? val("capBottom") : ""], ["ملاحظات", val("capNotes")]]});
     s.forEach(x => x.rows = x.rows.filter(r => r[1]));
     return s;
   }
